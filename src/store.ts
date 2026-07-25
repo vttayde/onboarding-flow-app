@@ -33,6 +33,13 @@ const slice = createSlice({
       state.loggedIn = true
     },
     logout: () => empty,
+    restartOnboarding: (state) => {
+      state.completed = false
+      state.currentStep = 1
+      state.profile = empty.profile
+      state.songs = empty.songs
+      state.payment = empty.payment
+    },
     saveProfile: (state, action: PayloadAction<Profile>) => {
       state.profile = action.payload
     },
@@ -51,7 +58,16 @@ const slice = createSlice({
     },
   },
 })
-export const { login, logout, saveProfile, saveSongs, savePayment, setStep, finish } = slice.actions
+export const {
+  login,
+  logout,
+  restartOnboarding,
+  saveProfile,
+  saveSongs,
+  savePayment,
+  setStep,
+  finish,
+} = slice.actions
 export const store = configureStore({ reducer: { onboarding: slice.reducer } })
 store.subscribe(() =>
   localStorage.setItem('onboarding-state', JSON.stringify(store.getState().onboarding)),
