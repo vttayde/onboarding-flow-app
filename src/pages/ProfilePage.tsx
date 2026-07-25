@@ -2,25 +2,35 @@ import { Box, Button, Stack, TextField } from '@mui/material'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { OnboardingLayout } from '../components/OnboardingLayout'
+import { ProfileImageUpload } from '../components/ProfileImageUpload'
 import { StepIntro } from '../components/StepIntro'
 import { useAppDispatch, useAppSelector } from '../hooks/redux'
 import { saveProfile, setStep } from '../store'
+import { isValidEmail } from '../utils/validation'
 
 export function ProfilePage() {
   const profile = useAppSelector((state) => state.onboarding.profile)
   const [form, setForm] = useState(profile)
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [imageError, setImageError] = useState('')
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
-  const update = (key: keyof typeof form, value: string) =>
+  const update = (key: keyof typeof form, value: string) => {
     setForm((current) => ({ ...current, [key]: value }))
+    if (key === 'email') {
+      setErrors((current) => ({
+        ...current,
+        email: value && !isValidEmail(value) ? 'Enter a valid email address' : '',
+      }))
+    }
+  }
   const submit = (event: React.FormEvent) => {
     event.preventDefault()
     const nextErrors: Record<string, string> = {}
     if (!form.name.trim()) nextErrors.name = 'Name is required'
     if (!/^\d+$/.test(form.age) || Number(form.age) < 1 || Number(form.age) > 120)
       nextErrors.age = 'Enter an age between 1 and 120'
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) nextErrors.email = 'Enter a valid email address'
+    if (!isValidEmail(form.email)) nextErrors.email = 'Enter a valid email address'
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) return
     dispatch(saveProfile(form))
@@ -58,14 +68,23 @@ export function ProfilePage() {
             type="email"
             value={form.email}
             onChange={(e) => update('email', e.target.value)}
+            onBlur={() =>
+              setErrors((current) => ({
+                ...current,
+                email: isValidEmail(form.email) ? '' : 'Enter a valid email address',
+              }))
+            }
             error={!!errors.email}
             helperText={errors.email}
+            autoComplete="email"
             required
           />
-          <TextField
-            label="Profile picture URL (optional)"
-            value={form.picture}
-            onChange={(e) => update('picture', e.target.value)}
+          <ProfileImageUpload
+            image={form.picture}
+            name={form.name}
+            error={imageError}
+            onChange={(picture) => update('picture', picture)}
+            onError={setImageError}
           />
           <Button type="submit" size="large">
             Continue

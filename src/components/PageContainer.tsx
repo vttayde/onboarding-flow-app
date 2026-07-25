@@ -11,7 +11,8 @@ export function PageContainer({ children }: PropsWithChildren) {
         placeItems: 'center',
         px: 2,
         py: 4,
-        background: 'radial-gradient(circle at 10% 20%, #d9ead8, transparent 30%), #f4f7f2',
+        background:
+          'radial-gradient(circle at 8% 12%, #d8ebda 0, transparent 28%), radial-gradient(circle at 92% 88%, #f7ddc8 0, transparent 24%), #f4f7f2',
       }}
     >
       {children}
