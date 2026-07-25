@@ -30,9 +30,9 @@ A front-end onboarding flow built with React, TypeScript, Material UI, and Redux
 
 Use these credentials to sign in:
 
-| Field | Value |
-| --- | --- |
-| Username | `user123` |
+| Field    | Value         |
+| -------- | ------------- |
+| Username | `user123`     |
 | Password | `password123` |
 
 ## Getting Started
