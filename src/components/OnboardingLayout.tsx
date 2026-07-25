@@ -16,7 +16,14 @@ export function OnboardingLayout({ children, step }: PropsWithChildren<{ step: n
     navigate(`/onboarding/${step - 1}`)
   }
   return (
-    <Box component="main" sx={{ minHeight: '100vh', py: 3, backgroundColor: 'background.default' }}>
+    <Box
+      component="main"
+      sx={{
+        minHeight: '100vh',
+        py: { xs: 2, sm: 4 },
+        background: 'linear-gradient(145deg, #f9fbf7 0%, #edf5ee 100%)',
+      }}
+    >
       <Container maxWidth="sm">
         <Box
           component="header"
@@ -38,7 +45,7 @@ export function OnboardingLayout({ children, step }: PropsWithChildren<{ step: n
             Sign out
           </Button>
         </Box>
-        <Stepper activeStep={step - 1} alternativeLabel sx={{ mb: 4 }}>
+        <Stepper activeStep={step - 1} alternativeLabel sx={{ mb: 4, px: { xs: 0, sm: 2 } }}>
           {labels.map((label) => (
             <Step key={label}>
               <StepLabel>{label}</StepLabel>
